@@ -1,0 +1,113 @@
+/* Main container */
+.table-container-sal {
+  width: 95%;
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-container-sal h1 {
+  margin-bottom: 20px;
+  color: #ff6a88;
+  font-size: 24px;
+  font-weight: 600;
+  animation: fadeInDown 1s ease;
+  text-align: center;
+}
+
+/* Table wrapper */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.sales-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  background: #ffffffcc;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sales-table:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+.sales-table thead {
+  background: linear-gradient(135deg, #f5a623, #ff6a88);
+  color: white;
+}
+
+.sales-table th {
+  padding: 12px 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Rows */
+.sales-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+.sales-table tbody tr:hover {
+  background: #ffe5ec;
+  transform: scale(1.01);
+  box-shadow: 0 4px 15px rgba(255, 106, 136, 0.2);
+}
+
+/* Last row border remove */
+.sales-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sales-table th,
+  .sales-table td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .table-container-pur h1 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container-pur h1 {
+    font-size: 20px;
+  }
+
+  .purchase-table th,
+  .purchase-table td {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
+
+/* Animation */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

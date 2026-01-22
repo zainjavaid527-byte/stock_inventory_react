@@ -1,0 +1,191 @@
+/* ================== MAIN SCREEN ================== */
+.pos-screen {
+  width: 100%;
+  padding: 10px;
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+}
+
+/* ================== TOP BUTTONS ================== */
+.pos-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  justify-content: flex-start;
+}
+
+.top-btn {
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: normal;
+  flex: 1 1 100px; /* Equal width buttons */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-btn:first-child {
+  background: #d9534f;
+}
+
+/* ================== MIDDLE GRID ================== */
+.pos-middle {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "left right"
+    "form right";
+  gap: 10px;
+}
+
+/* ================== LEFT PANEL ================== */
+.left-panel {
+  grid-area: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.left-panel input {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* ================== TABLE ================== */
+.item-list {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.item-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.item-list th {
+  background: #e9ecef;
+  padding: 6px;
+  border: 1px solid #ccc;
+}
+
+.item-list td {
+  padding: 6px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* ================== INPUTS ================== */
+.form-input {
+  grid-area: form;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 8px;
+}
+
+.form-input form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+.form-input label {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: -4px;
+}
+
+.form-input input {
+  padding: 5px;
+  height: 30px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* ================== RIGHT PANEL ================== */
+.right-panel {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================== PAYMENT BUTTONS ================== */
+.pay-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pay-btn {
+  background: #005a9e;
+  color: #fff;
+  border: none;
+  padding: 9px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ================== KEYPAD ================== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.key-btn {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 1200px) {
+  .pos-middle {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .pos-middle {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "form"
+      "right";
+  }
+  .form-input form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .top-btn {
+    flex: 1 1 48%; /* 2 buttons per row */
+  }
+}
+
+@media (max-width: 600px) {
+  .form-input form {
+    grid-template-columns: 1fr;
+  }
+  .top-btn {
+    flex: 1 1 100%; /* 1 button per row */
+  }
+}
+

@@ -1,0 +1,62 @@
+/* A4 sized container (centered, limited width) */
+.report-container {
+    width: 794px;          /* A4 width in pixels at 96dpi */
+    min-height: 1123px;    /* A4 height */
+    margin: 50px auto;     /* Center horizontally */
+    padding: 30px;
+    background-color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #000;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.sale-block {
+    margin-bottom: 20px;
+}
+
+.sale-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.sale-table th, .sale-table td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+}
+
+.sale-table th {
+    background-color: #f5a623;
+    color: #fff;
+}
+
+.sale-total {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.overall-total {
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+/* Print styling */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .report-container {
+        box-shadow: none;
+        margin: 0 auto;
+        width: 794px;      /* maintain A4 size for print */
+        min-height: 1123px;
+    }
+}

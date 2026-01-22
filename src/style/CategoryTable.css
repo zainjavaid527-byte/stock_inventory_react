@@ -1,0 +1,110 @@
+/* Main container */
+.table-container1 {
+  width: 95%;
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: auto; /* allow horizontal scroll on small screens */
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-container1 h1 {
+  margin-bottom: 20px;
+  color: #ff6a88; /* matches form & navbar */
+  font-size: 24px;
+  font-weight: 600;
+  animation: fadeInDown 1s ease;
+}
+
+/* Table wrapper */
+.table-wrapper1 {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.brand-table1 {
+  width: 100%;
+  min-width: 500px; /* ensures scroll if screen is narrow */
+  border-collapse: collapse;
+  background: #ffffffcc; /* slightly transparent */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-table1:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+.brand-table1 thead {
+  background: linear-gradient(135deg, #f5a623, #ff6a88); /* gradient header */
+  color: white;
+}
+
+.brand-table1 th {
+  padding: 12px 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Rows */
+.brand-table1 td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+.brand-table1 tbody tr:hover {
+  background: #ffe5ec; /* soft pastel hover */
+  transform: scale(1.01);
+  box-shadow: 0 4px 15px rgba(255, 106, 136, 0.2);
+}
+
+/* Last row border remove */
+.brand-table1 tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-table1 th, .brand-table1 td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .table-container1 h1 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container1 h1 {
+    font-size: 20px;
+  }
+
+  .brand-table1 th, .brand-table1 td {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

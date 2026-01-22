@@ -1,0 +1,125 @@
+.dashboard-main {
+  margin-left: 220px;
+  padding: 20px;
+  min-height: 100vh;
+  background: #f7f7f7;
+  position: relative;
+}
+
+.dashboard-row {
+  display: flex;
+  gap: 20px;
+}
+
+.logout-button {
+  position: absolute;
+  right: 30px;
+  top: 25px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dashboard-form-container,
+.dashboard-table-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.dashboard-form-container {
+  max-width: 500px;
+}
+
+.dashboard-form-container form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dashboard-form-container select,
+.dashboard-form-container input {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form-buttons {
+  margin-top: 10px;
+}
+
+.form-buttons button {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#ff6a88,#f5a623);
+  color: white;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+thead {
+  background: linear-gradient(90deg,#ff6a88,#f5a623);
+  color: white;
+}
+
+.delete-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* PRINT */
+@media print {
+  .sidebar,
+  .dashboard-form-container,
+  .logout-button,
+  .form-buttons,
+  .delete-button,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  .dashboard-table-container {
+    width: 100%;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  th, td {
+    border: 1px solid #000 !important;
+  }
+}
+
+.no-print{
+  padding: 10px 25px 10px 25px;
+}
+
+table{
+  text-align: center;
+}
+
+#pos{
+  float: left;
+}
+#logout{
+  float: right;
+}

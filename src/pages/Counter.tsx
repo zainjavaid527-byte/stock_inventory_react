@@ -1,0 +1,173 @@
+import "../style/CounterForm.css";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { insertCounter, resetCounter, updateCounter } from "../features/SliceCounter";
+import { AppDispatch, RootState } from "../store/store";
+import { useParams, useNavigate } from "react-router-dom";
+
+// --- Counter Interface ---
+interface Counter {
+  id?: number;
+  name: string;
+  cperson: string;
+  contact: string;
+  address: string;
+  reference_no: string;
+  opening_balance?: number | null;
+  paid_recived?: "0" | "1" | null;
+  account_type: string;
+}
+
+// --- Payload Interface ---
+interface CounterPayload {
+  id?: number; // optional for insert, required for update
+  name: string;
+  cperson: string;
+  contact: string;
+  address: string;
+  reference_no: string;
+  opening_balance?: number | null;
+  paid_recived?: "0" | "1" | null;
+  account_type: string;
+}
+
+function Counter() {
+  const dispatch: AppDispatch = useDispatch();
+  const navigate = useNavigate();
+  const { id } = useParams<{ id?: string }>();
+
+  const { loading, error, data } = useSelector(
+    (state: RootState) => state.counter
+  );
+
+  const [name, setName] = useState("");
+  const [cperson, setCperson] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [openingblance, setOpeningBlance] = useState("");
+  const [referncenumber, setRefernceNumber] = useState("");
+  const [paidrecived, setPaidrecived] = useState<"0" | "1" | "">("");
+
+  // --- Load Counter for edit mode ---
+  useEffect(() => {
+    if (id && data.length > 0) {
+      const Counter = data.find((s: Counter) => s.id === Number(id));
+      if (Counter) {
+        setName(Counter.name);
+        setCperson(Counter.cperson);
+        setPhone(Counter.contact);
+        setAddress(Counter.address);
+        setOpeningBlance(Counter.opening_balance?.toString() || "");
+        setRefernceNumber(Counter.reference_no);
+        setPaidrecived(Counter.paid_recived ?? "");
+      }
+    }
+  }, [id, data]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const CounterData: CounterPayload = {
+      id: id ? Number(id) : undefined,
+      name,
+      cperson,
+      contact: phone,
+      address,
+      reference_no: referncenumber,
+      opening_balance: openingblance ? Number(openingblance) : null,
+      paid_recived: paidrecived ? paidrecived : null,
+      account_type: "3",
+    };
+
+    if (id) {
+      // --- Edit mode ---
+      dispatch(updateCounter(CounterData as Required<CounterPayload>))
+        .unwrap()
+        .then(() => {
+          dispatch(resetCounter());
+          navigate("/countertable");
+        })
+        .catch(() => {});
+    } else {
+      // --- Add mode ---
+      dispatch(insertCounter(CounterData))
+        .unwrap()
+        .then(() => {
+          dispatch(resetCounter());
+          navigate("/countertable");
+        })
+        .catch(() => {});
+    }
+  };
+
+  return (
+    <div className="con-container">
+      <form className="con-form" onSubmit={handleSubmit}>
+        <h1>{id ? "Update Counter" : "Add Counter"}</h1>
+
+        <input
+          type="text"
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="CPerson"
+          value={cperson}
+          onChange={(e) => setCperson(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Phone"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Address"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Opening Balance"
+          value={openingblance}
+          onChange={(e) => setOpeningBlance(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Reference Number"
+          value={referncenumber}
+          onChange={(e) => setRefernceNumber(e.target.value)}
+        />
+
+        <select
+          value={paidrecived}
+          onChange={(e) => setPaidrecived(e.target.value as "0" | "1" | "")}
+        >
+          <option value="">Select Paid/Received</option>
+          <option value="0">Paid</option>
+          <option value="1">Received</option>
+        </select>
+
+        <button type="submit" disabled={loading}>
+          {loading ? (id ? "Updating..." : "Adding...") : id ? "Update Counter" : "Add Counter"}
+        </button>
+
+        {error && (
+          <p style={{ color: "red", marginTop: "10px" }}>
+            {typeof error === "string" ? error : JSON.stringify(error)}
+          </p>
+        )}
+      </form>
+    </div>
+  );
+}
+
+export default Counter;

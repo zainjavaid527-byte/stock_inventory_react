@@ -1,0 +1,116 @@
+/* Payments.css */
+
+/* Container for two-column layout */
+.payments-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; /* Space between form and table */
+  padding: 20px;
+  flex-wrap: wrap; /* Make responsive on smaller screens */
+}
+
+/* -------------------- Form Styles -------------------- */
+.payments-form {
+  flex: 1; /* Take left half */
+  max-width: 400px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+.payments-form h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.payments-form label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.payments-form input,
+.payments-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.payments-form input:focus,
+.payments-form select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.payments-form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.payments-form button:hover {
+  background-color: #0056b3;
+}
+
+/* -------------------- Table Styles -------------------- */
+.payments-table {
+  flex: 2; /* Take right side */
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  min-width: 500px;
+}
+
+.payments-table th,
+.payments-table td {
+  padding: 12px 15px;
+  /* text-align: center; */
+  border: 1px solid #ddd;
+}
+
+.payments-table th {
+  background-color: #007bff;
+  color: #fff;
+  font-weight: bold;
+}
+
+.payments-table tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.payments-table tbody tr:hover {
+  background-color: #e6f0ff;
+}
+
+/* -------------------- Responsive -------------------- */
+@media screen and (max-width: 900px) {
+  .payments-container {
+    flex-direction: column; /* Stack form and table on small screens */
+    gap: 20px;
+  }
+
+  .payments-form {
+    max-width: 100%;
+  }
+
+  .payments-table {
+    min-width: 100%;
+  }
+}

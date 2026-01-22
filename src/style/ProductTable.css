@@ -1,0 +1,129 @@
+/* Main container */
+.table-container2 {
+  width: 95%;
+  max-width: 800px;
+  margin: 30px auto;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: auto; /* allow horizontal scroll on small screens */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+}
+
+.table-container2 h1 {
+  margin-bottom: 20px;
+  color: #ff6a88; /* matches form & navbar */
+  font-size: 24px;
+  font-weight: 600;
+  animation: fadeInDown 1s ease;
+  text-align: center;
+}
+
+/* Table wrapper */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.brand-table2 {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffffcc;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 500px; /* ensures scroll if screen too small */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-table2:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+.brand-table2 thead {
+  background: linear-gradient(135deg, #f5a623, #ff6a88);
+  color: white;
+}
+
+.brand-table2 th {
+  padding: 12px 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Rows */
+.brand-table2 td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+/* Hover effect */
+.brand-table2 tbody tr:hover {
+  background: #ffe5ec;
+  transform: scale(1.01);
+  box-shadow: 0 4px 15px rgba(255, 106, 136, 0.2);
+}
+
+/* Last row border remove */
+.brand-table2 tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-table2 th, .brand-table2 td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .table-container2 h1 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container2 h1 {
+    font-size: 20px;
+  }
+
+  .brand-table2 th, .brand-table2 td {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add New Product Button */
+.table-container2 a {
+  display: inline-block;
+  padding: 8px 16px;
+  background: skyblue;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.table-container2 a:hover {
+  /* transform: translateY(-2px); */
+  box-shadow: 0 6px 18px rgba(255, 106, 136, 0.4);
+  background: linear-gradient(90deg, #f5a623, #ff6a88);
+}
